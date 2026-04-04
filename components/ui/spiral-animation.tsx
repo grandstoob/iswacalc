@@ -316,7 +316,9 @@ class Star {
                 screenY = controller.lerp(baseY, targetY, finalProgress)
             }
 
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             const vx = (this.z - (controller as any)['cameraZ']) * screenX / (controller as any)['viewZoom']
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             const vy = (this.z - (controller as any)['cameraZ']) * screenY / (controller as any)['viewZoom']
 
             const position = new Vector3D(vx, vy, this.z)
