@@ -27,7 +27,7 @@ export default function SecretPage() {
     setPhase("loading")
     timeoutRef.current = setTimeout(() => {
       setPhase("sweeping")
-      setTimeout(() => router.push("/landing"), 1100)
+      setTimeout(() => router.push("/"), 1100)
     }, 2500)
   }
 
@@ -38,22 +38,18 @@ export default function SecretPage() {
       <svg style={{ position: "absolute", width: 0, height: 0, overflow: "hidden" }}>
         <defs>
           <filter id="liquidWipe" x="-30%" y="-30%" width="160%" height="160%"
-            color-interpolation-filters="sRGB">
+            colorInterpolationFilters="sRGB">
             <feTurbulence
               type="turbulence"
               baseFrequency="0.012 0.018"
-              numOctaves="3"
-              seed="4"
+              numOctaves={3}
+              seed={4}
               result="noise"
-            >
-              {phase === "sweeping" && (
-                <animate attributeName="seed" from="2" to="12" dur="1.1s" fill="freeze" />
-              )}
-            </feTurbulence>
+            />
             <feDisplacementMap
               in="SourceGraphic"
               in2="noise"
-              scale="80"
+              scale={80}
               xChannelSelector="R"
               yChannelSelector="G"
             />
@@ -96,7 +92,7 @@ export default function SecretPage() {
         )}
       </div>
 
-      {/* Liquid sweep panel — slides in from right with organic wobbly edge */}
+      {/* Liquid sweep panel */}
       <div
         className="absolute inset-0 z-30 bg-black"
         style={{
