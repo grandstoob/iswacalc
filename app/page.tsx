@@ -3,20 +3,41 @@
 import dynamic from "next/dynamic"
 import { useState, useEffect, useRef } from "react"
 import { useRouter } from "next/navigation"
-import { AwardBadge } from "@/components/ui/award-badge"
+import { motion, AnimatePresence } from "framer-motion"
+import { FloatingInstagramButton } from "@/components/ui/floating-instagram-button"
+import { MorphingText } from "@/components/ui/liquid-text"
+import { MouseFollowingEyes } from "@/components/ui/mouse-following-eyes"
 
-const DemoOne = dynamic(() => import("@/components/ui/demo"), { ssr: false })
+const SmoothScrollHero = dynamic(() => import("@/components/ui/smooth-scroll-hero"), { ssr: false })
 const NeuralBackground = dynamic(() => import("@/components/ui/flow-field-background"), { ssr: false })
+const RainEffect = dynamic(() => import("@/components/ui/rain-effect").then(m => m.RainEffect), { ssr: false })
 
 export default function LandingPage() {
   const router = useRouter()
   const [phase, setPhase] = useState<"idle" | "loading" | "sweeping">("idle")
   const [progress, setProgress] = useState(0)
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const [showLoading, setShowLoading] = useState(true)
 
-  const handleQuestionClick = (e: React.MouseEvent) => {
+  useEffect(() => {
+    const skipIntro = sessionStorage.getItem("skipIntro")
+    if (skipIntro === "true") {
+      sessionStorage.removeItem("skipIntro")
+      setShowLoading(false)
+    } else {
+      const timer = setTimeout(() => {
+        setShowLoading(false)
+      }, 3500)
+      return () => clearTimeout(timer)
+    }
+  }, [])
+
+  const [targetRoute, setTargetRoute] = useState<string>("")
+
+  const handleTransition = (e: React.MouseEvent, route: string) => {
     e.preventDefault()
     if (phase !== "idle") return
+    setTargetRoute(route)
     setPhase("loading")
     setProgress(0)
 
@@ -29,7 +50,7 @@ export default function LandingPage() {
         setTimeout(() => {
           setPhase("sweeping")
           setTimeout(() => {
-            router.push("/secret")
+            router.push(route)
           }, 850)
         }, 150)
       }
@@ -44,12 +65,15 @@ export default function LandingPage() {
 
   return (
     <>
-      {/* Mesh gradient background */}
-      <DemoOne />
+      {/* Smooth scroll background */}
+      <SmoothScrollHero />
+
+      {/* Rain overlay */}
+      <RainEffect />
 
       {/* Neural flow overlay — appears during loading */}
       <div
-        className="absolute inset-0 z-20 pointer-events-none"
+        className="fixed inset-0 z-20 pointer-events-none"
         style={{
           opacity: phase === "loading" ? 0.35 : 0,
           transition: "opacity 0.6s ease",
@@ -68,7 +92,7 @@ export default function LandingPage() {
 
       {/* Progress bar */}
       <div
-        className="absolute bottom-10 left-1/2 z-30 pointer-events-none"
+        className="fixed bottom-10 left-1/2 z-30 pointer-events-none"
         style={{
           width: "80px",
           transform: "translateX(-50%)",
@@ -90,7 +114,7 @@ export default function LandingPage() {
 
       {/* Black sweep panel */}
       <div
-        className="absolute inset-0 z-40 bg-black"
+        className="fixed inset-0 z-40 bg-black"
         style={{
           transform: phase === "sweeping" ? "translateX(0)" : "translateX(-100%)",
           transition: phase === "sweeping"
@@ -100,36 +124,58 @@ export default function LandingPage() {
       />
 
       {/* Text overlay */}
-      <div className="absolute inset-0 z-10 flex flex-col items-center justify-center text-center pointer-events-none">
-        <h1
-          className="text-white font-mono"
-          style={{
-            fontSize: "clamp(1.2rem, 3vw, 2.5rem)",
-            fontWeight: 300,
-            letterSpacing: "0.05em",
-            lineHeight: 1.1,
-            marginBottom: "0.4em",
-          }}
-        >
-          valentin
-        </h1>
-        <div className="pointer-events-auto" style={{ marginBottom: "0.5em", opacity: 0.9 }}>
-          <AwardBadge type="golden-kitty" customLabel="grandstoob" />
+      <div className="fixed inset-0 z-10 flex flex-col items-center justify-center text-center pointer-events-none">
+        <div className="pointer-events-auto h-16 w-full max-w-sm mb-6 mt-[-2rem]">
+          <MorphingText 
+            texts={["valentin", "grandstoob"]} 
+            className="text-white font-mono font-light tracking-[0.05em] text-[clamp(1.2rem,3vw,2.5rem)] h-full flex items-center justify-center"
+          />
         </div>
-        <button
-          onClick={handleQuestionClick}
-          className="text-white font-mono pointer-events-auto bg-transparent border-none cursor-pointer"
-          style={{
-            fontSize: "clamp(1.2rem, 4vw, 3rem)",
-            fontWeight: 300,
-            letterSpacing: "0.1em",
-            opacity: phase === "idle" ? 0.6 : 0.3,
-            transition: "opacity 0.3s ease",
-          }}
-        >
-          ?
-        </button>
+        <div className="flex items-center gap-4">
+          <button
+            onClick={(e) => handleTransition(e, "/secret")}
+            className="text-white font-mono pointer-events-auto bg-transparent border-none cursor-pointer"
+            style={{
+              fontSize: "clamp(1.2rem, 4vw, 3rem)",
+              fontWeight: 300,
+              letterSpacing: "0.1em",
+              opacity: phase === "idle" ? 0.6 : 0.3,
+              transition: "opacity 0.3s ease",
+            }}
+          >
+            ?
+          </button>
+          <button
+            onClick={(e) => handleTransition(e, "/home")}
+            className="text-white font-mono pointer-events-auto bg-transparent border-none cursor-pointer"
+            style={{
+              fontSize: "clamp(1.2rem, 4vw, 3rem)",
+              fontWeight: 300,
+              letterSpacing: "0.1em",
+              opacity: phase === "idle" ? 0.6 : 0.3,
+              transition: "opacity 0.3s ease",
+            }}
+          >
+            !
+          </button>
+        </div>
       </div>
+
+      {/* Loading Intro Sequence */}
+      <AnimatePresence>
+        {showLoading && (
+          <motion.div
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.8 }}
+            className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 backdrop-blur-xl pointer-events-auto"
+          >
+            <MouseFollowingEyes />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <FloatingInstagramButton />
     </>
   )
 }

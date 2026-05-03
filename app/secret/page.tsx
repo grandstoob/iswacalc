@@ -27,7 +27,10 @@ export default function SecretPage() {
     setPhase("loading")
     timeoutRef.current = setTimeout(() => {
       setPhase("sweeping")
-      setTimeout(() => router.push("/"), 1100)
+      setTimeout(() => {
+        sessionStorage.setItem("skipIntro", "true")
+        router.push("/")
+      }, 1100)
     }, 2500)
   }
 

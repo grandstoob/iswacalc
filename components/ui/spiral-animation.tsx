@@ -30,7 +30,7 @@ class AnimationController {
     private readonly cameraTravelDistance = 3400
     private readonly startDotYOffset = 28
     private readonly viewZoom = 100
-    private readonly numberOfStars = 5000
+    private readonly numberOfStars = 800
     private readonly trailLength = 80
 
     constructor(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, dpr: number, size: number) {
@@ -147,10 +147,7 @@ class AnimationController {
             const y = this.viewZoom * position.y / dotDepthFromCamera
             const sw = 400 * sizeFactor / dotDepthFromCamera
 
-            this.ctx.lineWidth = sw
-            this.ctx.beginPath()
-            this.ctx.arc(x, y, 0.5, 0, Math.PI * 2)
-            this.ctx.fill()
+            this.ctx.fillRect(x - sw / 2, y - sw / 2, sw, sw)
         }
     }
 
@@ -209,9 +206,7 @@ class AnimationController {
                 i % 2 === 0
             )
 
-            this.ctx.beginPath()
-            this.ctx.arc(rotated.x, rotated.y, sw / 2, 0, Math.PI * 2)
-            this.ctx.fill()
+            this.ctx.fillRect(rotated.x - sw / 2, rotated.y - sw / 2, sw, sw)
         }
     }
 
