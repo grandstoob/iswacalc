@@ -4,7 +4,6 @@ import dynamic from "next/dynamic"
 import { useState, useEffect, useRef } from "react"
 import { useRouter } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
-import { FloatingInstagramButton } from "@/components/ui/floating-instagram-button"
 import { MorphingText } from "@/components/ui/liquid-text"
 import { MouseFollowingEyes } from "@/components/ui/mouse-following-eyes"
 
@@ -174,8 +173,6 @@ export default function LandingPage() {
           </motion.div>
         )}
       </AnimatePresence>
-
-      <FloatingInstagramButton />
     </>
   )
 }
