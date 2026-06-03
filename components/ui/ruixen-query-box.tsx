@@ -41,7 +41,7 @@ export default function RuixenQueryBox({ onBack }: { onBack?: () => void }) {
       <div
         className="relative max-w-2xl mx-auto bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 shadow-xl overflow-hidden"
         style={{
-          backgroundImage: "url('https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/ruixen_chat_gradient.png')",
+          backgroundImage: "url('/ruixen_chat_gradient.png')",
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
@@ -151,7 +151,7 @@ export default function RuixenQueryBox({ onBack }: { onBack?: () => void }) {
                     animate={{ opacity: 1, scale: 1 }}
                     className="italic text-white"
                   >
-                    Wait and you'll see.
+                    huh
                   </motion.div>
                 )}
               </AnimatePresence>

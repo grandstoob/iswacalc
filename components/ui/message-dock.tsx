@@ -3,7 +3,7 @@
 import { cn } from "@/lib/utils";
 import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
 import { useState, useRef, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 
 export interface Character {
   id?: string | number;
@@ -52,6 +52,10 @@ export function MessageDock({
   expandedWidth = 448,
 }: { characters?: Character[], className?: string, expandedWidth?: number }) {
   const router = useRouter();
+  const pathname = usePathname();
+  const isHub = pathname?.startsWith("/hub");
+  const prefix = isHub ? "/hub" : "";
+
   const shouldReduceMotion = useReducedMotion();
   const [expandedCharacter, setExpandedCharacter] = useState<number | null>(null);
   const [messageInput, setMessageInput] = useState("");
@@ -88,7 +92,7 @@ export function MessageDock({
   const handleCharacterClick = (index: number) => {
     const character = characters[index];
     if (character.name === "Wizard") {
-      router.push("/secret");
+      router.push(`${prefix}/secret`);
       return;
     }
     if (character.name === "Monkey") {
@@ -161,7 +165,7 @@ export function MessageDock({
             >
               <motion.button
                 className="w-12 h-12 flex items-center justify-center cursor-pointer"
-                onClick={() => router.push("/")}
+                onClick={() => router.push(prefix || "/")}
                 whileHover={!isExpanded ? { scale: 1.05, y: -4 } : undefined}
                 whileTap={{ scale: 0.95 }}
               >

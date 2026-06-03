@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-export function RainEffect() {
+export function RainEffect({ color = "rgba(255, 255, 255" }: { color?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -42,7 +42,7 @@ export function RainEffect() {
         ctx.moveTo(drop.x, drop.y);
         // Add a slight angle to simulate wind
         ctx.lineTo(drop.x + drop.speed * 0.15, drop.y + drop.length);
-        ctx.strokeStyle = `rgba(255, 255, 255, ${drop.opacity})`;
+        ctx.strokeStyle = `${color}, ${drop.opacity})`;
         ctx.lineWidth = drop.opacity * 3; // Thicker lines for closer drops
         ctx.stroke();
 

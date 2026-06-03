@@ -115,24 +115,47 @@ const GlassDock: React.FC<{ icons: DockIcon[]; href?: string }> = ({
 );
 
 // Button Component
-const GlassButton: React.FC<GlassEffectProps> = ({ children, href, onClick }) => (
-  <GlassEffect
-    href={href}
-    onClick={onClick}
-    className="rounded-3xl px-10 py-6 hover:px-11 hover:py-7 hover:rounded-4xl overflow-hidden"
-  >
-    <div
-      className="transition-all duration-700 hover:scale-95"
+const GlassButton: React.FC<GlassEffectProps> = ({ children, href, onClick }) => {
+  const content = (
+    <button
+      onClick={onClick}
+      className={cn(
+        "relative flex font-semibold overflow-hidden text-white transition-all duration-700 bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl px-10 py-6 hover:px-11 hover:py-7 hover:rounded-4xl shadow-2xl items-center justify-center hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/50",
+        (href || onClick) ? "cursor-pointer" : ""
+      )}
       style={{
+        boxShadow: "0 6px 6px rgba(0, 0, 0, 0.2), 0 0 20px rgba(0, 0, 0, 0.1)",
         transitionTimingFunction: "cubic-bezier(0.175, 0.885, 0.32, 2.2)",
       }}
     >
-      <div className="text-xl text-white">
+      <div
+        className="absolute inset-0 z-0 bg-gradient-to-tr from-white/0 via-white/5 to-white/15 opacity-40 pointer-events-none"
+      />
+      <div
+        className="absolute inset-0 z-0 rounded-inherit overflow-hidden pointer-events-none"
+        style={{
+          boxShadow: "inset 1px 1px 1px 0 rgba(255, 255, 255, 0.3), inset -1px -1px 1px 0 rgba(255, 255, 255, 0.1)",
+        }}
+      />
+      <div
+        className="relative z-10 transition-all duration-700 hover:scale-95 text-xl text-white"
+        style={{
+          transitionTimingFunction: "cubic-bezier(0.175, 0.885, 0.32, 2.2)",
+        }}
+      >
         {children}
       </div>
-    </div>
-  </GlassEffect>
-);
+    </button>
+  );
+
+  return href ? (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="block">
+      {content}
+    </a>
+  ) : (
+    content
+  );
+};
 
 // SVG Filter Component
 const GlassFilter: React.FC = () => (
@@ -194,13 +217,13 @@ export const Component = () => {
 
   const dockIcons: DockIcon[] = [
     {
-      src: "https://parsefiles.back4app.com/JPaQcFfEEQ1ePBxbf6wvzkPMEqKYHhPYv8boI1Rc/a13d1acfd046f503f987c1c95af582c8_low_res_Claude.png",
+      src: "/claude-logo.png",
       alt: "Claude",
       bgClass: "bg-transparent shadow-none",
       iconClass: "scale-[1.15] object-cover",
     },
     {
-      src: "https://parsefiles.back4app.com/JPaQcFfEEQ1ePBxbf6wvzkPMEqKYHhPYv8boI1Rc/9e80c50a5802d3b0a7ec66f3fe4ce348_low_res_Finder.png",
+      src: "/finder-logo.png",
       alt: "Finder",
       bgClass: "bg-transparent shadow-none",
       iconClass: "scale-[1.15] object-cover",
@@ -212,20 +235,20 @@ export const Component = () => {
       iconClass: "w-[85%] h-[85%] rounded-[0.95rem] object-cover",
     },
     {
-      src: "https://upload.wikimedia.org/wikipedia/commons/2/22/Earth_Western_Hemisphere_transparent_background.png",
+      src: "/earth-logo.png",
       alt: "Earth",
       bgClass: "bg-[#0b132b]",
       iconClass: "scale-[0.85] object-contain",
       onClick: () => setShowGlobe(true),
     },
     {
-      src: "https://upload.wikimedia.org/wikipedia/commons/c/ce/X_logo_2023.svg",
+      src: "/x-logo.svg",
       alt: "X",
       bgClass: "bg-black",
       iconClass: "scale-[0.55] object-contain invert",
     },
     {
-      src: "https://upload.wikimedia.org/wikipedia/commons/5/5f/Apple_Music_icon.svg",
+      src: "/apple-music-logo.svg",
       alt: "Apple Music",
       bgClass: "bg-white",
       iconClass: "scale-[1.05] object-cover",
@@ -244,7 +267,7 @@ export const Component = () => {
         preload="auto"
         autoPlay
       >
-        <source src="https://cdn.pixabay.com/video/2024/07/24/222837_large.mp4" type="video/mp4" />
+        <source src="/dog-background.mp4" type="video/mp4" />
       </video>
 
       <GlassFilter />

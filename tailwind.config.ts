@@ -11,6 +11,8 @@ const config: Config = {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        "muted-foreground": "hsl(var(--hu-muted-foreground))",
+        ring: "hsl(var(--hu-ring))",
       },
     },
   },

@@ -29,7 +29,7 @@ export default function SecretPage() {
       setPhase("sweeping")
       setTimeout(() => {
         sessionStorage.setItem("skipIntro", "true")
-        router.push("/")
+        router.push("/hub")
       }, 1100)
     }, 2500)
   }

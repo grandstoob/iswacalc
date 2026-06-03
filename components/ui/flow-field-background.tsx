@@ -116,7 +116,8 @@ export default function NeuralBackground({
     };
 
     const animate = () => {
-      ctx.fillStyle = `rgba(0, 0, 0, ${trailOpacity})`;
+      const isLightTheme = color === "#000000" || color === "black" || color === "#000";
+      ctx.fillStyle = isLightTheme ? `rgba(255, 255, 255, ${trailOpacity})` : `rgba(0, 0, 0, ${trailOpacity})`;
       ctx.fillRect(0, 0, width, height);
 
       particles.forEach((p) => {
@@ -160,7 +161,7 @@ export default function NeuralBackground({
   }, [color, trailOpacity, particleCount, speed]);
 
   return (
-    <div ref={containerRef} className={cn("relative w-full h-full bg-black overflow-hidden", className)}>
+    <div ref={containerRef} className={cn("relative w-full h-full overflow-hidden", className)}>
       <canvas ref={canvasRef} className="block w-full h-full" />
     </div>
   );

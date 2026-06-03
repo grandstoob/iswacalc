@@ -8,6 +8,8 @@ import {
 	useTransform,
 } from "framer-motion";
 
+import { cn } from "@/lib/utils";
+
 interface iISmoothScrollHeroProps {
 	/**
 	 * Height of the scroll section in pixels
@@ -34,6 +36,10 @@ interface iISmoothScrollHeroProps {
 	 * @default 75
 	 */
 	finalClipPercentage?: number;
+	/**
+	 * Flip colors to light theme (white bg, inverted images)
+	 */
+	invert?: boolean;
 }
 
 interface iISmoothScrollHeroBackgroundProps {
@@ -42,6 +48,7 @@ interface iISmoothScrollHeroBackgroundProps {
 	mobileImage: string;
 	initialClipPercentage: number;
 	finalClipPercentage: number;
+	invert?: boolean;
 }
 
 const SmoothScrollHeroBackground: React.FC<
@@ -52,6 +59,7 @@ const SmoothScrollHeroBackground: React.FC<
 	mobileImage,
 	initialClipPercentage,
 	finalClipPercentage,
+	invert = false,
 }) => {
 	const {scrollY} = useScroll();
 
@@ -76,10 +84,14 @@ const SmoothScrollHeroBackground: React.FC<
 
 	return (
 		<motion.div
-			className="sticky top-0 h-screen w-full bg-black z-0"
+			className={cn(
+				"sticky top-0 h-screen w-full z-0",
+				invert ? "bg-white" : "bg-black"
+			)}
 			style={{
 				clipPath,
 				willChange: "transform, opacity",
+				filter: invert ? "invert(1) hue-rotate(180deg)" : "none",
 			}}
 		>
 			{/* Mobile background */}
@@ -117,6 +129,7 @@ const SmoothScrollHeroBackground: React.FC<
 	mobileImage = "https://images.unsplash.com/photo-1511207538754-e8555f2bc187?q=80&w=2412&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
 	initialClipPercentage = 25,
 	finalClipPercentage = 75,
+	invert = false,
 }) => {
 	return (
 		<div
@@ -129,6 +142,7 @@ const SmoothScrollHeroBackground: React.FC<
 				mobileImage={mobileImage}
 				initialClipPercentage={initialClipPercentage}
 				finalClipPercentage={finalClipPercentage}
+				invert={invert}
 			/>
 		</div>
 	);
