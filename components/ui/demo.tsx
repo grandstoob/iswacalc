@@ -1,244 +1,404 @@
 "use client";
-
-import * as React from "react";
-import { Home, Atom } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { Sidebar, SidebarBody, SidebarLink, useSidebar } from "@/components/ui/sidebar";
+import { LayoutDashboard, UserCog, Settings, LogOut, Calculator, SlidersHorizontal, ChevronDown, Lock, KeyRound, X, ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { Badge, BadgeAnchor } from "@/components/ui/heroui-badge";
-import { motion } from "framer-motion";
-import { useLucideDrawerAnimation } from "@/hooks/use-lucide-drawer-animation";
-import dynamic from "next/dynamic";
-import { createPortal } from "react-dom";
+import { LiquidMetalButton } from "@/components/ui/liquid-metal-button";
+import { LiquidMetalInput } from "@/components/ui/liquid-metal-input";
+import { QuickCalculatorModal } from "@/components/ui/quick-calculator-modal";
 
-import { 
-  Breadcrumb,
-  BreadcrumbList,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbPage,
-  BreadcrumbSeparator
-} from "@/components/ui/breadcrumb";
+export function SidebarDemo() {
+  const links = [
+    {
+      label: "Dashboard",
+      href: "#",
+      icon: (
+        <LayoutDashboard className="text-neutral-700 dark:text-neutral-200 h-5 w-5 flex-shrink-0" />
+      ),
+    },
+    {
+      label: "Select your calculator",
+      href: "#",
+      icon: (
+        <SlidersHorizontal className="text-neutral-700 dark:text-neutral-200 h-5 w-5 flex-shrink-0" />
+      ),
+    },
+    {
+      label: "Year 8 GDC Manual",
+      href: "#",
+      icon: (
+        <span className="h-5 w-5 rounded flex items-center justify-center font-mono font-extrabold text-[10px] bg-neutral-200 dark:bg-neutral-700 text-neutral-800 dark:text-neutral-200 flex-shrink-0">
+          Y8
+        </span>
+      ),
+    },
+    {
+      label: "DP GDC Manual",
+      href: "#",
+      icon: (
+        <span className="h-5 w-5 rounded flex items-center justify-center font-mono font-extrabold text-[10px] bg-neutral-200 dark:bg-neutral-700 text-neutral-800 dark:text-neutral-200 flex-shrink-0">
+          DP
+        </span>
+      ),
+    },
+  ];
+  const [open, setOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState("Dashboard");
+  const [showTutorial, setShowTutorial] = useState(true);
 
-const NeuralBackground = dynamic(() => import("@/components/ui/flow-field-background"), { ssr: false });
+  const [isCalcModalOpen, setIsCalcModalOpen] = useState(false);
 
-export default function DemoOne() {
-  const pathname = usePathname();
-  const router = useRouter();
-  const [showBadge, setShowBadge] = React.useState(false);
-  
-  const atomRef = useLucideDrawerAnimation(showBadge);
-  
-  // Split path into segments: e.g. "/hub/home" -> ["hub", "home"]
-  const segments = pathname ? pathname.split("/").filter(Boolean) : [];
+  // Server-side password protection state
+  const [unlockedTabs, setUnlockedTabs] = useState<string[]>([]);
+  const [pendingTab, setPendingTab] = useState<string | null>(null);
+  const [passcodeInput, setPasscodeInput] = useState("");
+  const [passcodeError, setPasscodeError] = useState("");
+  const [isVerifying, setIsVerifying] = useState(false);
 
-  const [mounted, setMounted] = React.useState(false);
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
+  const handleTabClick = (label: string) => {
+    // Automatically close mobile sidebar on selection
+    setOpen(false);
 
-  const [phase, setPhase] = React.useState<"idle" | "loading" | "sweeping">("idle");
-  const [progress, setProgress] = React.useState(0);
-  const intervalRef = React.useRef<ReturnType<typeof setInterval> | null>(null);
-
-  const handleZoneTransition = (e: React.MouseEvent) => {
-    e.preventDefault();
-    if (phase !== "idle") return;
-    setPhase("loading");
-    setProgress(0);
-
-    let prog = 0;
-    intervalRef.current = setInterval(() => {
-      prog += 1.8;
-      setProgress(Math.min(prog, 100));
-      if (prog >= 100) {
-        if (intervalRef.current) clearInterval(intervalRef.current);
-        setTimeout(() => {
-          setPhase("sweeping");
-          setTimeout(() => {
-            router.push("/zone");
-          }, 850);
-        }, 150);
-      }
-    }, 35);
+    const isProtected = label === "Select your calculator" || label === "DP GDC Manual";
+    if (isProtected && !unlockedTabs.includes(label)) {
+      setPendingTab(label);
+      setPasscodeError("");
+      setPasscodeInput("");
+    } else {
+      setActiveTab(label);
+      if (label === "Year 8 GDC Manual") setShowTutorial(false);
+    }
   };
 
-  React.useEffect(() => {
-    if (phase === "sweeping" && pathname === "/zone") {
-      const timer = setTimeout(() => {
-        setPhase("idle");
-        setProgress(0);
-      }, 250);
-      return () => clearTimeout(timer);
-    }
-  }, [pathname, phase]);
+  const handleVerifyPasscode = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!passcodeInput.trim()) return;
 
-  React.useEffect(() => {
-    return () => {
-      if (intervalRef.current) clearInterval(intervalRef.current);
-    };
+    setIsVerifying(true);
+    setPasscodeError("");
+
+    try {
+      const res = await fetch("/api/verify-passcode", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ passcode: passcodeInput }),
+      });
+
+      const data = await res.json();
+
+      if (res.ok && data.success) {
+        if (pendingTab) {
+          setUnlockedTabs((prev) => [...prev, pendingTab]);
+          setActiveTab(pendingTab);
+          setPendingTab(null);
+        }
+      } else {
+        setPasscodeError(data.message || "Incorrect passcode.");
+      }
+    } catch (err) {
+      setPasscodeError("Network error. Please try again.");
+    } finally {
+      setIsVerifying(false);
+    }
+  };
+
+  // Auto slide open sidebar on page load for tutorial animation
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setOpen(true);
+    }, 600);
+    return () => clearTimeout(timer);
   }, []);
 
-  const isLightPage = pathname === "/hub";
-
-  const linkClass = isLightPage
-    ? "flex items-center gap-1 text-foreground hover:text-muted-foreground transition-colors"
-    : "flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors";
-
-  const pageClass = isLightPage
-    ? "capitalize text-muted-foreground font-normal"
-    : "capitalize text-foreground font-normal";
-
   return (
-    <>
-      <Breadcrumb className="bg-transparent flex items-center justify-center">
-        <BreadcrumbList className={isLightPage ? "text-foreground" : ""}>
-          {/* Always show Home */}
-          <BreadcrumbItem>
-            {segments.length === 0 ? (
-              <BreadcrumbPage className={cn("flex items-center gap-1", isLightPage ? "text-muted-foreground" : "text-zinc-400")}>
-                <BadgeAnchor>
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setShowBadge(!showBadge);
-                    }}
-                    className="focus:outline-none flex items-center justify-center p-0.5 rounded-full hover:bg-white/10 transition-colors"
-                  >
-                    <Home className="h-4 w-4" />
-                  </button>
-                  {phase === "loading" && (
-                    <div
-                      className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-[80px] z-[200] pointer-events-none"
-                      style={{
-                        opacity: phase === "loading" ? 1 : 0,
-                        transition: "opacity 0.4s ease",
-                      }}
-                    >
-                      <div className="w-full" style={{ height: "1px", background: "rgba(255,255,255,0.15)" }}>
-                        <div
-                          style={{
-                            height: "1px",
-                            background: "rgba(255,255,255,0.8)",
-                            width: `${progress}%`,
-                            transition: "width 35ms linear",
-                          }}
-                        />
-                      </div>
-                    </div>
-                  )}
-                  {showBadge && (
-                    <motion.div
-                      initial={{ scale: 0, y: 4 }}
-                      animate={{ 
-                        scale: 1, 
-                        y: 0,
-                        transition: {
-                          type: "spring",
-                          stiffness: 600,
-                          damping: 15
-                        }
-                      }}
-                      className="absolute bottom-[calc(100%+30px)] left-0 right-0 mx-auto w-max -ml-[8px] z-[160]"
-                    >
-                      <Badge
-                        color="accent"
-                        placement="top-right"
-                        className="p-[7px] cursor-pointer !static !translate-x-0 !translate-y-0 !rounded-full flex items-center justify-center shadow-lg !bg-[#78350F]"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setShowBadge(false);
-                          handleZoneTransition(e);
-                        }}
-                      >
-                        <div ref={atomRef} className="flex items-center justify-center">
-                          <Atom className="w-[22px] h-[22px] text-white" />
-                        </div>
-                      </Badge>
-                    </motion.div>
-                  )}
-                </BadgeAnchor>
-              </BreadcrumbPage>
-            ) : (
-              <BreadcrumbLink asChild>
-                <Link href="/" className={linkClass}>
-                  <Home className="h-4 w-4" />
-                  Home
-                </Link>
-              </BreadcrumbLink>
-            )}
-          </BreadcrumbItem>
-
-          {segments.map((segment, index) => {
-            const isLast = index === segments.length - 1;
-            
-            // Reconstruct href for this segment, e.g. "/hub" or "/hub/home"
-            const href = "/" + segments.slice(0, index + 1).join("/");
-            
-            // Format segment names for presentation
-            let displayName = segment;
-            if (segment === "v-vault") {
-              displayName = "vault"; // Convert route "v-vault" to "vault" for presentation
-            }
-
-            return (
-              <React.Fragment key={href}>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  {isLast ? (
-                    <BreadcrumbPage className={pageClass}>{displayName}</BreadcrumbPage>
-                  ) : (
-                    <BreadcrumbLink asChild>
-                      <Link href={href} className={isLightPage ? "capitalize text-foreground hover:text-muted-foreground transition-colors" : "capitalize text-muted-foreground hover:text-foreground transition-colors"}>{displayName}</Link>
-                    </BreadcrumbLink>
-                  )}
-                </BreadcrumbItem>
-              </React.Fragment>
-            );
-          })}
-        </BreadcrumbList>
-      </Breadcrumb>
-
-      {mounted && createPortal(
-        <>
-          {/* Neural flow overlay — appears during loading */}
-          <div
-            className="fixed inset-0 z-[190] bg-transparent pointer-events-none"
-            style={{
-              opacity: phase === "loading" ? 0.35 : 0,
-              visibility: phase === "loading" ? "visible" : "hidden",
-              transition: "opacity 0.6s ease, visibility 0.6s ease",
-            }}
-          >
-            {phase !== "idle" && (
-              <NeuralBackground
-                color="#ffffff"
-                trailOpacity={0.04}
-                particleCount={350}
-                speed={1.1}
-                className="bg-transparent w-full h-full"
-              />
-            )}
-          </div>
-
-
-
-          {/* Black sweep panel */}
-          <div
-            className={cn(
-              "fixed inset-0 z-[210] bg-black transition-transform",
-              phase === "sweeping" ? "pointer-events-auto" : "pointer-events-none"
-            )}
-            style={{
-              transform: phase === "sweeping" ? "translateX(0)" : "translateX(-100%)",
-              transition: phase === "sweeping"
-                ? "transform 0.85s cubic-bezier(0.76, 0, 0.24, 1)"
-                : "none",
-            }}
-          />
-        </>,
-        document.body
+    <div
+      className={cn(
+        "rounded-md flex flex-col md:flex-row bg-gray-100 dark:bg-neutral-800 w-full h-full flex-1 border border-neutral-200 dark:border-neutral-700 overflow-hidden relative"
       )}
-    </>
+    >
+      <Sidebar open={open} setOpen={setOpen}>
+        <SidebarBody className="justify-between gap-10">
+          <div className="flex flex-col flex-1 justify-between">
+            <Logo onOpenCalculator={() => setIsCalcModalOpen(true)} />
+            <div className="my-auto flex flex-col gap-2">
+              {links.map((link, idx) => {
+                const isActive = activeTab === link.label;
+                const isYear8 = link.label === "Year 8 GDC Manual";
+                const isWIP = link.label === "DP GDC Manual" || link.label === "Select your calculator";
+                const isLocked = isWIP && !unlockedTabs.includes(link.label);
+                const isYear8Blinking = isYear8 && activeTab === "Dashboard";
+
+                const customLink = {
+                  ...link,
+                  icon: isYear8 ? (
+                    <span
+                      className={cn(
+                        "h-5 w-5 rounded flex items-center justify-center font-mono font-extrabold text-[10px] flex-shrink-0 transition-all duration-300 relative",
+                        isYear8Blinking
+                          ? "bg-blue-600 text-white animate-pulse ring-1 ring-inset ring-blue-300 shadow-md"
+                          : "bg-neutral-200 dark:bg-neutral-700 text-neutral-800 dark:text-neutral-200"
+                      )}
+                    >
+                      Y8
+                    </span>
+                  ) : link.icon,
+                };
+
+                return (
+                  <div
+                    key={idx}
+                    onClick={() => handleTabClick(link.label)}
+                    className="relative flex items-center cursor-pointer group"
+                  >
+                    {isActive && (
+                      <ChevronDown className="absolute -top-1 left-[4px] w-3 h-3 text-blue-500 font-bold flex-shrink-0 animate-bounce pointer-events-none z-10" />
+                    )}
+                    <SidebarLink link={customLink} className={isActive ? "text-blue-500 font-semibold" : ""} />
+
+                    {/* WIP Badge and Lock Icon for password protected sections */}
+                    {isWIP && open && (
+                      <div className="ml-auto flex items-center gap-1.5 flex-shrink-0">
+                        <span className="text-[9px] font-extrabold uppercase text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/30">
+                          WIP
+                        </span>
+                        {isLocked && (
+                          <Lock className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 flex-shrink-0" />
+                        )}
+                      </div>
+                    )}
+
+                    {/* Tutorial pointer indicating Year 8 GDC Manual */}
+                    {showTutorial && isYear8 && open && (
+                      <motion.div
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        className="absolute left-full ml-3 z-50 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 text-white font-bold text-xs shadow-xl border border-blue-400 whitespace-nowrap animate-pulse pointer-events-none"
+                      >
+                        <span>👈 Start Here!</span>
+                      </motion.div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+          <div className="pointer-events-none cursor-default py-2">
+            <Image
+              src="/avatar.png"
+              className="h-8 w-8 flex-shrink-0 object-contain mix-blend-multiply dark:mix-blend-screen bg-transparent"
+              width={50}
+              height={50}
+              alt="Avatar"
+              onError={(e) => {
+                // Fallback to Unsplash profile if /avatar.png doesn't exist yet
+                (e.target as HTMLImageElement).src =
+                  "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80";
+              }}
+            />
+          </div>
+        </SidebarBody>
+      </Sidebar>
+
+      <Dashboard activeTab={activeTab} setActiveTab={setActiveTab} />
+
+      {/* Password Protection Floating Bubbles (No Outer Box/Card) */}
+      <AnimatePresence>
+        {pendingTab !== null && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setPendingTab(null)}
+            className="fixed inset-0 z-[200] bg-black/80 backdrop-blur-md flex flex-col items-center justify-center p-4 cursor-pointer"
+          >
+            <motion.form
+              initial={{ scale: 0.9, opacity: 0, y: 15 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.9, opacity: 0, y: 15 }}
+              onClick={(e) => e.stopPropagation()}
+              onSubmit={handleVerifyPasscode}
+              className="flex flex-col items-center gap-4 cursor-default"
+            >
+              {/* Floating Passcode Liquid Metal Input Bubble */}
+              <LiquidMetalInput
+                value={passcodeInput}
+                onChange={(e) => setPasscodeInput(e.target.value)}
+                placeholder="Passcode..."
+                disabled={isVerifying}
+              />
+
+              {/* Floating Liquid Metal Unlock Button */}
+              <LiquidMetalButton
+                label={isVerifying ? "Verifying via server..." : "Unlock Section"}
+                viewMode="text"
+                type="submit"
+                disabled={isVerifying || !passcodeInput.trim()}
+                onClick={(e) => {
+                  if (e) e.preventDefault();
+                  handleVerifyPasscode(e as any);
+                }}
+              />
+
+              {passcodeError && (
+                <p className="text-xs text-rose-400 font-semibold animate-in fade-in bg-slate-950/90 px-4 py-2 rounded-full border border-rose-500/40 shadow-xl">
+                  ⚠️ {passcodeError}
+                </p>
+              )}
+            </motion.form>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Movable Quick Calculator Window */}
+      <QuickCalculatorModal
+        isOpen={isCalcModalOpen}
+        onClose={() => setIsCalcModalOpen(false)}
+      />
+    </div>
   );
 }
+
+export const Logo = ({ onOpenCalculator }: { onOpenCalculator?: () => void }) => {
+  const { open, animate } = useSidebar();
+  return (
+    <div className="font-normal flex items-center justify-start gap-2 py-1 relative z-20">
+      <button
+        type="button"
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          onOpenCalculator?.();
+        }}
+        title="Click to open Quick GDC Calculator"
+        className="p-1 rounded-xl hover:bg-neutral-200 dark:hover:bg-neutral-700/80 transition-colors cursor-pointer group flex-shrink-0"
+      >
+        <Calculator className="h-6 w-6 text-blue-500 group-hover:scale-110 transition-transform" />
+      </button>
+      <motion.span
+        animate={{
+          display: animate ? (open ? "inline-block" : "none") : "inline-block",
+          opacity: animate ? (open ? 1 : 0) : 1,
+        }}
+        className="font-bold text-black dark:text-white text-base whitespace-pre inline-block !p-0 !m-0 pointer-events-none select-none"
+      >
+        GDC Manual
+      </motion.span>
+    </div>
+  );
+};
+
+export const LogoIcon = () => {
+  return (
+    <Link
+      href="#"
+      className="font-normal flex items-center justify-start gap-2.5 py-1 relative z-20"
+    >
+      <Calculator className="h-7 w-7 text-neutral-800 dark:text-neutral-200 flex-shrink-0" />
+    </Link>
+  );
+};
+
+import FeatureSections from "@/components/ui/feature-sections";
+import { CategoryList, Category } from "@/components/ui/category-list";
+import { VoicePoweredOrb } from "@/components/ui/voice-powered-orb";
+
+// Interactive Calculator Selector Component using CategoryList
+const CalculatorSelectorView = () => {
+  const [y8Selected, setY8Selected] = useState<string>("Casio fx-CG50 (Prizm)");
+  const [dpSelected, setDpSelected] = useState<string>("");
+
+  const categories: Category[] = [
+    {
+      id: "y8",
+      title: "Year 8 Mathematics (MYP)",
+      subtitle: "Select your Year 8 MYP GDC Model",
+      selectedModel: y8Selected,
+      onSelectModel: (model) => setY8Selected(model),
+      featured: true,
+      models: [
+        "TI-84 Plus CE",
+        "TI-Nspire CX II (Non-CAS)",
+        "Casio fx-CG50 (Prizm)",
+        "Casio fx-CG100",
+        "Casio fx-9860GIII",
+        "HP Prime",
+        "NumWorks",
+      ],
+    },
+    {
+      id: "dp",
+      title: "IB Diploma Programme (DP)",
+      subtitle: "Select your IB DP (AA / AI) GDC Model",
+      selectedModel: dpSelected,
+      onSelectModel: (model) => setDpSelected(model),
+      models: [
+        "TI-84 Plus CE / CE-T",
+        "TI-Nspire CX II / CX (Non-CAS)",
+        "Casio fx-CG50 (Prizm) / Graph 90+E",
+        "Casio fx-CG100",
+        "Casio fx-9860GIII / fx-9750GIII",
+        "NumWorks",
+        "HP Prime",
+      ],
+    },
+  ];
+
+  return (
+    <CategoryList
+      title="Choose Your"
+      subtitle="Calculator"
+      headerIcon={<SlidersHorizontal className="w-8 h-8 text-white" />}
+      categories={categories}
+    />
+  );
+};
+
+// Dashboard component rendering activeTab content with WebGL Orb & blinking tutorial text
+const Dashboard = ({
+  activeTab,
+  setActiveTab,
+}: {
+  activeTab: string;
+  setActiveTab: (tab: string) => void;
+}) => {
+  return (
+    <div className="flex flex-1 overflow-y-auto relative">
+      <div className="p-2 md:p-6 rounded-tl-2xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 flex flex-col flex-1 w-full h-full overflow-y-auto justify-between">
+        {activeTab === "Year 8 GDC Manual" ? (
+          <FeatureSections />
+        ) : activeTab === "Dashboard" ? (
+          <div className="flex flex-col items-center justify-center p-6 md:p-10 max-w-2xl mx-auto my-auto text-center">
+            {/* Animated WebGL Orb in Site Border Blue */}
+            <div className="w-64 h-64 sm:w-80 sm:h-80 relative mb-2 flex items-center justify-center">
+              <VoicePoweredOrb hue={0} className="w-full h-full" />
+            </div>
+
+            {/* Instruction Text */}
+            <p className="text-slate-300 dark:text-slate-300 text-sm sm:text-base max-w-md mt-2 leading-relaxed">
+              Click on <strong className="text-blue-400 font-bold">&quot;Year 8 GDC Manual&quot;</strong> in the sidebar on your left to explore calculator guides and interactive key diagrams.
+            </p>
+          </div>
+        ) : activeTab === "Select your calculator" ? (
+          <CalculatorSelectorView />
+        ) : (
+          <div className="p-10 text-center text-slate-400 font-medium my-auto">
+            <h2 className="text-2xl font-bold text-slate-200 mb-2">DP GDC Manual (Diploma Programme)</h2>
+            <p className="text-sm text-slate-500">Coming soon for IB DP Mathematics AA &amp; AI.</p>
+          </div>
+        )}
+
+        {/* Pinned at the very bottom of the screen */}
+        {activeTab === "Dashboard" && (
+          <div className="mt-auto pt-6 pb-1 text-center text-xs font-semibold text-slate-400 dark:text-slate-500 tracking-wider flex items-center justify-center opacity-80 gap-2">
+            <span>Content by CJ</span>
+            <span>•</span>
+            <span>Developed by VR</span>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};

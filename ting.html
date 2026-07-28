@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casio fx-CG50: Year 8 MYP Survival Guide</title>
+    <style>
+        :root {
+            --primary-color: #2962ff; 
+            --accent-color: #ffd700; 
+            --text-color: #f1f3f4;   
+            --bg-color: #121212;     
+            --section-bg-color: #1e1e1e; 
+            --header-bg-color: #1a1a1a; 
+            --btn-bg-color: #424242; 
+            --btn-text-color: #f1f3f4; 
+            --btn-silver-bg-color: #616161; 
+            --code-bg-color: #2a2a2a; 
+            --code-text-color: #ff80ab; 
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        header, .intro, section {
+            opacity: 0; /* Start invisible for animation */
+            animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        /* Stagger the loading times */
+        header { animation-delay: 0.1s; }
+        .intro { animation-delay: 0.3s; }
+        section:nth-of-type(1) { animation-delay: 0.5s; }
+        section:nth-of-type(2) { animation-delay: 0.7s; }
+        section:nth-of-type(3) { animation-delay: 0.9s; }
+        section:nth-of-type(4) { animation-delay: 1.1s; }
+        section:nth-of-type(5) { animation-delay: 1.3s; }
+
+        header {
+            background-color: var(--header-bg-color);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            border: 1px solid #333;
+        }
+
+        header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.8rem;
+            font-weight: 700;
+        }
+
+        header p {
+            margin: 0;
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+
+        .intro {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            text-align: center;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        section {
+            background-color: var(--section-bg-color);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            border: 1px solid #333;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.4);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid #333;
+            padding-bottom: 12px;
+            margin-top: 0;
+            font-weight: 600;
+        }
+
+        ul, ol {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 12px;
+        }
+
+        /* Image hover effects */
+        .calc-img {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 25px;
+            border: 1px solid #424242;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+            cursor: pointer;
+        }
+
+        .calc-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.6);
+        }
+
+        /* Button hover and active effects */
+        .btn {
+            background-color: var(--btn-bg-color);
+            border: 1px solid #555;
+            border-radius: 4px;
+            padding: 3px 10px;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            color: var(--btn-text-color);
+            box-shadow: 0 3px 0 #222;
+            display: inline-block;
+            margin: 0 2px;
+            font-size: 0.9em;
+            transition: all 0.15s ease;
+            cursor: default;
+        }
+
+        .btn:hover {
+            filter: brightness(1.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 0 #111;
+        }
+
+        .btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #111;
+        }
+
+        .btn-silver {
+            background-color: var(--btn-silver-bg-color);
+            border-color: #757575;
+        }
+
+        .btn-blue {
+            background-color: #1a73e8; 
+            color: white; 
+            border-color: #0d47a1;
+            box-shadow: 0 3px 0 #082d66;
+        }
+        
+        .btn-blue:hover {
+            box-shadow: 0 5px 0 #051e44;
+        }
+
+        .btn-blue:active {
+            box-shadow: 0 1px 0 #051e44;
+        }
+        
+        code {
+            background-color: var(--code-bg-color);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: var(--code-text-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Casio fx-CG50 Guide</h1>
+        <p>Your Year 8 MYP Mathematics Survival Manual</p>
+    </header>
+
+    <div class="intro">
+        <p>The Casio fx-CG50 is a powerhouse. Moving from a standard scientific calculator to a graphing calculator can feel like stepping into the cockpit of a spaceship. In Year 8 Mathematics, the curriculum heavily focuses on linear relationships, data handling, and strengthening number skills. Here is how to master the specific tools you need.</p>
+    </div>
+
+    <section>
+        <h2>1. Getting Around: The Essential Buttons</h2>
+        <img src="cbfba9adf1f0aff1c67b531ed40a0ecf.jpg" alt="The Casio fx-CG50." class="calc-img">
+        <p>Before diving into the menus, you need to know how to "drive" the calculator:</p>
+        <ul>
+            <li><span class="btn btn-blue">MENU</span> Your home base. Pressing this always brings you back to the main grid of apps.</li>
+            <li><span class="btn btn-blue">EXE</span> (Execute): This is your "Equals" or "Enter" key.</li>
+            <li><span class="btn btn-silver">F1</span> to <span class="btn btn-silver">F6</span> These are the silver buttons directly under the screen. Their jobs change depending on what menu you are in. Look at the bottom of the colour screen to see what they do.</li>
+            <li><span class="btn">EXIT</span> The universal "back" button. If you get stuck in a menu, tap this to step backward.</li>
+            <li><span class="btn">AC/ON</span> Turns the calculator on, and clears whatever you are currently typing.</li>
+            <li><span class="btn">X,θ,T</span> The variable key. Whenever you need to type the letter <em>x</em> for an algebra equation, use this button (located just below the red ALPHA key). <strong>Do not</strong> use the red letter X.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>2. Menu 1: Run-Matrix (Your Daily Math)</h2>
+        <img src="e3a5b1fbcda415539f0a61ebcd79193c.jpg" alt="Menu 1 photo." class="calc-img">
+        <p>This is the standard calculator mode for fractions, decimals, and basic algebra calculations. From the Menu, press <strong>1</strong>.</p>
+        <ul>
+            <li><strong>Entering Fractions:</strong> Look for the key with two boxes: <span class="btn">■/□</span> (third row down). Press it, type your top number, use the directional pad to press down, and type your bottom number.</li>
+            <li><strong>Negative Numbers:</strong> This is a classic trap! When entering a negative number (like -5), you must use the <span class="btn">(-)</span> key in the bottom row next to EXE. If you use the standard subtraction <span class="btn">-</span> key on the right side, you will get a "Syntax ERROR".</li>
+            <li><strong>Powers and Indices:</strong> To square a number, use the dedicated <span class="btn">x&sup2;</span> key. For any other power (like 3&sup4;), use the <span class="btn">^</span> key.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>3. Menu 5: Graphing Linear Relationships</h2>
+        <img src="b19b00902851df8f14e62c52ee01155e.jpg" alt="Graphing function photo" class="calc-img">
+        <p>Year 8 is when you start heavily graphing equations like <code>y = mx + c</code>. The calculator can do this instantly. From the Menu, press <strong>5</strong>.</p>
+        <ol>
+            <li><strong>Enter the Equation:</strong> You will see a list starting with <code>Y1 =</code>. Let's graph <code>y = 2x - 3</code>. Type <span class="btn">2</span>, press the <span class="btn">X,θ,T</span> key, press the subtraction key <span class="btn">-</span>, and type <span class="btn">3</span>.</li>
+            <li><strong>Draw:</strong> Press <span class="btn btn-blue">EXE</span> to lock it in, then press <span class="btn btn-silver">F6</span> (DRAW). The screen will display your line on a coordinate grid.</li>
+            <li><strong>The "Magic" Button (G-Solv):</strong> Once your graph is drawn, press <strong>Shift</strong> and then <span class="btn btn-silver">F5</span> (G-Solv). This brings up a menu that does the algebra for you:
+                <ul>
+                    <li>Press <span class="btn btn-silver">F4</span> (Y-ICEPT) to find exactly where the line crosses the y-axis.</li>
+                    <li>Press <span class="btn btn-silver">F1</span> (ROOT) to find exactly where the line crosses the x-axis.</li>
+                </ul>
+            </li>
+        </ol>
+    </section>
+
+    <section>
+        <h2>4. Menu 7: Table (Building Coordinates)</h2>
+        <img src="40479d8fcbed6680eca3a21a442423d7.jpg" alt="XY photo" class="calc-img">
+        <p>Often, teachers will ask you to fill out an x/y table of values before graphing an equation by hand. The calculator can generate this table for you. From the Menu, press <strong>7</strong>.</p>
+        <ol>
+            <li><strong>Enter the Rule:</strong> Enter your equation exactly as you did in the Graph menu (e.g., <code>2x - 3</code>) and press <span class="btn btn-blue">EXE</span>.</li>
+            <li><strong>Set the Range:</strong> Press <span class="btn btn-silver">F5</span> (SET). Here you tell the calculator where to start and end your table. Set <code>Start: -3</code> and <code>End: 3</code>, with <code>Step: 1</code> (this means it goes up by ones). Press <span class="btn btn-blue">EXE</span>.</li>
+            <li><strong>Generate:</strong> Press <span class="btn btn-silver">F6</span> (TABLE). You now have a perfect list of coordinates to copy into your workbook.</li>
+        </ol>
+    </section>
+
+    <section>
+        <h2>5. Menu 2: Statistics (Data Handling)</h2>
+        <img src="5ae73657d5cc6b51a964954c9488a65b.jpg" alt="Statistics photo" class="calc-img">
+        <p>When you are given a massive list of numbers and need to find the mean or median, this mode saves you from doing it all manually. From the Menu, press <strong>2</strong>.</p>
+        <ol>
+            <li><strong>Enter Data:</strong> You will see columns. Type your data into <code>List 1</code>. Press <span class="btn btn-blue">EXE</span> after every single number to move down the list.</li>
+            <li><strong>Calculate:</strong> Once your list is full, press <span class="btn btn-silver">F2</span> (CALC), then press <span class="btn btn-silver">F1</span> (1-VAR).</li>
+            <li><strong>Read the Results:</strong> A screen full of statistical symbols will appear. For Year 8, you only need to look for two:
+                <ul>
+                    <li><strong>x&#772; (x-bar):</strong> The very first number is the Mean (average).</li>
+                    <li><strong>Med:</strong> Use the directional pad to scroll down until you see this. This is the Median.</li>
+                </ul>
+            </li>
+        </ol>
+    </section>
+
+</body>
+</html>

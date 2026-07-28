@@ -1,25 +1,24 @@
 import type { Metadata } from "next"
 import "./globals.css"
-import DemoOne from "@/components/ui/demo"
 
 export const metadata: Metadata = {
-  title: "valentin",
-  description: "grandstoob",
+  title: "IB Calc Guide",
+  description: "Official IB & MYP Mathematics GDC Calculator Manual",
+  icons: {
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="bg-black overflow-hidden">
-        <div className="relative h-screen w-screen overflow-hidden">
-          {children}
-          
-          {/* Global floating breadcrumb navigation */}
-          <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-[150] flex items-center justify-center pointer-events-auto">
-            <DemoOne />
-          </div>
-        </div>
+      <body className="bg-white dark:bg-black text-black dark:text-white antialiased">
+        {children}
       </body>
     </html>
   )
 }
+
+
