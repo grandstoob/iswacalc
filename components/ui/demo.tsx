@@ -27,11 +27,11 @@ export function SidebarDemo() {
       ),
     },
     {
-      label: "Year 8 GDC Manual",
+      label: "IB MYP GDC Manual",
       href: "#",
       icon: (
-        <span className="h-5 w-5 rounded flex items-center justify-center font-mono font-extrabold text-[10px] bg-neutral-200 dark:bg-neutral-700 text-neutral-800 dark:text-neutral-200 flex-shrink-0">
-          Y8
+        <span className="h-5 w-5 rounded flex items-center justify-center font-mono font-extrabold text-[9px] bg-neutral-200 dark:bg-neutral-700 text-neutral-800 dark:text-neutral-200 flex-shrink-0">
+          MYP
         </span>
       ),
     },
@@ -367,7 +367,7 @@ const Dashboard = ({
   return (
     <div className="flex flex-1 overflow-y-auto relative">
       <div className="p-2 md:p-6 rounded-tl-2xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 flex flex-col flex-1 w-full h-full overflow-y-auto justify-between">
-        {activeTab === "Year 8 GDC Manual" ? (
+        {activeTab === "IB MYP GDC Manual" || activeTab === "Year 8 GDC Manual" ? (
           <FeatureSections />
         ) : activeTab === "Dashboard" ? (
           <div className="flex flex-col items-center justify-center p-6 md:p-10 max-w-2xl mx-auto my-auto text-center">
@@ -378,7 +378,7 @@ const Dashboard = ({
 
             {/* Instruction Text */}
             <p className="text-slate-300 dark:text-slate-300 text-sm sm:text-base max-w-md mt-2 leading-relaxed">
-              Click on <strong className="text-blue-400 font-bold">&quot;Year 8 GDC Manual&quot;</strong> in the sidebar on your left to explore calculator guides and interactive key diagrams.
+              Click on <strong className="text-blue-400 font-bold">&quot;IB MYP GDC Manual&quot;</strong> in the sidebar on your left to explore calculator guides and interactive key diagrams.
             </p>
           </div>
         ) : activeTab === "Select your calculator" ? (

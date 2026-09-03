@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casio fx-CG50: Year 9-10 IB Maths Guide</title>
+    <style>
+        :root {
+            --primary-color: #2962ff; 
+            --accent-color: #ffd700; 
+            --text-color: #f1f3f4;   
+            --bg-color: #121212;     
+            --section-bg-color: #1e1e1e; 
+            --header-bg-color: #1a1a1a; 
+            --btn-bg-color: #424242; 
+            --btn-text-color: #f1f3f4; 
+            --btn-silver-bg-color: #616161; 
+            --code-bg-color: #2a2a2a; 
+            --code-text-color: #ff80ab; 
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* --- PAGE LOAD ANIMATIONS --- */
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        header, .intro, section {
+            opacity: 0; 
+            animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        header { animation-delay: 0.1s; background-color: var(--header-bg-color); color: white; padding: 40px 20px; border-radius: 8px; text-align: center; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); border: 1px solid #333; }
+        .intro { animation-delay: 0.3s; font-size: 1.2rem; margin-bottom: 40px; text-align: center; max-width: 750px; margin-left: auto; margin-right: auto; }
+        section:nth-of-type(1) { animation-delay: 0.5s; }
+        section:nth-of-type(2) { animation-delay: 0.7s; }
+        section:nth-of-type(3) { animation-delay: 0.9s; }
+        section:nth-of-type(4) { animation-delay: 1.1s; }
+        section:nth-of-type(5) { animation-delay: 1.3s; }
+
+        section {
+            background-color: var(--section-bg-color);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            border: 1px solid #333;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        section:hover { transform: translateY(-3px); box-shadow: 0 8px 15px rgba(0,0,0,0.4); }
+        h2 { color: var(--primary-color); border-bottom: 2px solid #333; padding-bottom: 12px; margin-top: 0; font-weight: 600; }
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 12px; }
+
+        /* Image hover effects */
+        .calc-img {
+            max-width: 100%; height: auto; margin-bottom: 25px; border: 1px solid #424242; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.3); display: block; margin-left: auto; margin-right: auto; transition: transform 0.4s ease;
+            /* Added min-height and background color to make placeholders visible even if image is missing */
+            min-height: 150px;
+            background-color: #2a2a2a;
+        }
+        .calc-img:hover { transform: scale(1.02); }
+
+        /* --- BUTTON STYLING --- */
+        .btn {
+            background-color: var(--btn-bg-color); border: 1px solid #555; border-radius: 4px; padding: 3px 10px; font-family: 'Courier New', Courier, monospace; font-weight: bold; color: var(--btn-text-color); box-shadow: 0 3px 0 #222; display: inline-block; margin: 0 2px; font-size: 0.9em; cursor: default;
+        }
+        .btn-silver { background-color: var(--btn-silver-bg-color); border-color: #757575; }
+        .btn-blue { background-color: #1a73e8; color: white; border-color: #0d47a1; box-shadow: 0 3px 0 #082d66; }
+        .btn-yellow { background-color: #fbc02d; color: #000; border-color: #f57f17; box-shadow: 0 3px 0 #bc5100; }
+        
+        code { background-color: var(--code-bg-color); padding: 2px 6px; border-radius: 4px; font-family: monospace; color: var(--code-text-color); }
+
+        /* --- TUTORIAL ANIMATION --- */
+        .animation-box {
+            background: #111; border: 1px dashed #555; padding: 20px; border-radius: 8px; text-align: center; margin: 20px 0;
+        }
+        
+        @keyframes buttonPress {
+            0%, 100% { transform: translateY(0); box-shadow: 0 3px 0 #222; filter: brightness(1); }
+            50% { transform: translateY(3px); box-shadow: 0 0px 0 #111; filter: brightness(1.3); background-color: var(--accent-color); color: #000; }
+        }
+
+        .anim-step {
+            display: inline-block; margin: 0 10px; font-size: 1.1em;
+        }
+        
+        .anim-1 { animation: buttonPress 3s infinite 0s; }
+        .anim-2 { animation: buttonPress 3s infinite 1s; }
+        .anim-3 { animation: buttonPress 3s infinite 2s; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Casio fx-CG50: IB MYP Guide</h1>
+       
+    </header>
+
+    <div class="intro">
+        <p>In Years 9 and 10 of the IB MYP program, your mathematical toolkit expands significantly. You are now handling quadratics, trigonometry, simultaneous equations, and complex data sets. The Casio fx-CG50 is essential for verifying algebraic solutions and visualizing non-linear functions. Here is how to utilize its advanced features.</p>
+    </div>
+
+    <section>
+        <h2>1. Advanced Navigation: Beyond the Basics</h2>
+        <img src="cbfba9adf1f0aff1c67b531ed40a0ecf.jpg" alt="The Casio fx-CG50." class="calc-img">
+        <p>You already know <span class="btn btn-blue">EXE</span> and <span class="btn btn-blue">MENU</span>, but MYP upper years require deeper access:</p>
+        <ul>
+            <li><span class="btn btn-yellow">SHIFT</span> (Top left): Accesses the yellow functions printed above the keys. </li>
+            <li><span class="btn">OPTN</span> (Options): The most underrated button. In almost any menu, pressing this brings up advanced calculus, probability, and matrix tools.</li>
+            <li><span class="btn">X,θ,T</span> Your standard variable key for graphing and algebra. <strong>Do not</strong> use the red ALPHA key for standard equations.</li>
+            <li><strong>SETUP (Shift + Menu):</strong> This is vital for trigonometry. It allows you to switch your calculator's angle setting between Degrees and Radians.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>2. Menu 1: Run-Matrix (Trig & Exact Values)</h2>
+        <img src="run-matrix-photo.jpg" alt="Run-Matrix menu photo" class="calc-img">
+        <p>Standard calculations become more complex in Years 9 and 10, particularly when dealing with geometry and surds.</p>
+        <ul>
+            <li><strong>Trigonometry Warning:</strong> Before calculating <code>sin(45)</code>, press <span class="btn btn-yellow">SHIFT</span> then <span class="btn btn-blue">MENU</span> to open SETUP. Scroll down to <code>Angle</code> and use <span class="btn btn-silver">F1</span> to select <code>Deg</code> (Degrees) or <span class="btn btn-silver">F2</span> for <code>Rad</code> (Radians) depending on the topic.</li>
+            <li><strong>Exact Values (Surds):</strong> The calculator natively outputs exact values. If you type <code>&radic;8</code>, it will output <code>2&radic;2</code>. To force it into a decimal, press the <span class="btn">S&harr;D</span> button located just above the division key.</li>
+            <li><strong>Fractions to Decimals:</strong> The <span class="btn">S&harr;D</span> button also instantly flips standard fractional answers into decimals.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>3. Menu 5: Graphing Quadratics & Intersections</h2>
+        <img src="graphing-photo.jpg" alt="Graphing menu photo" class="calc-img">
+        <div class="animation-box">
+            <p><em>Animated Tutorial: Launching the Graph App</em></p>
+            <div class="anim-step"><span class="btn btn-blue anim-1">MENU</span></div> &rarr;
+            <div class="anim-step"><span class="btn anim-2">5</span></div> &rarr;
+            <div class="anim-step"><span class="btn btn-blue anim-3">EXE</span></div>
+        </div>
+
+        <p>Graphing lines is easy, but you must now analyze parabolas and find where multiple functions intersect.</p>
+        <ol>
+            <li><strong>Graphing a Parabola:</strong> Enter <code>y = x&sup2; - 4x - 5</code>. Use the <span class="btn">X,θ,T</span> key for <em>x</em> and the <span class="btn">x&sup2;</span> key for the power. Press <span class="btn btn-silver">F6</span> (DRAW).</li>
+            <li><strong>Finding the Vertex (Turning Point):</strong> Press <span class="btn btn-yellow">SHIFT</span> then <span class="btn btn-silver">F5</span> (G-Solv). 
+                <ul>
+                    <li>Press <span class="btn btn-silver">F2</span> (MAX) or <span class="btn btn-silver">F3</span> (MIN) to instantly find the coordinates of the turning point.</li>
+                </ul>
+            </li>
+            <li><strong>Finding Intersections (Simultaneous Equations visually):</strong> Enter a second equation in <code>Y2 = 2x + 1</code> and press DRAW. Press <span class="btn btn-yellow">SHIFT</span> &rarr; <span class="btn btn-silver">F5</span> (G-Solv) &rarr; <span class="btn btn-silver">F5</span> (ISCT). Use the right arrow pad to jump between the two intersection points.</li>
+        </ol>
+    </section>
+
+    <section>
+        <h2>4. Menu A: Equation Solver (Algebra Cheat Code)</h2>
+        <img src="equation-solver-photo.jpg" alt="Equation solver menu photo" class="calc-img">
+        <p>This menu is a lifesaver for checking your algebraic working in exams. From the Main Menu, highlight the Equation app (usually letter A) and press <span class="btn btn-blue">EXE</span>.</p>
+        <ol>
+            <li><strong>Simultaneous Equations (F1):</strong> Select <code>Simultaneous</code> and choose <code>2</code> unknowns. You will see a grid for equations in the format <code>ax + by = c</code>. Enter your coefficients and press <span class="btn btn-silver">F1</span> (SOLV) to find x and y.</li>
+            <li><strong>Polynomial Roots (F2):</strong> Select <code>Polynomial</code> and choose degree <code>2</code> (for quadratics). Enter the a, b, and c values from <code>ax&sup2; + bx + c = 0</code>. Press <span class="btn btn-silver">F1</span> (SOLV) to find the x-intercepts without using the quadratic formula manually.</li>
+        </ol>
+    </section>
+
+    <section>
+        <h2>5. Menu 2: Statistics (Standard Deviation & Bivariate Data)</h2>
+        <img src="statistics-photo.jpg" alt="Statistics menu photo" class="calc-img">
+        <p>Data analysis in the MYP requires understanding the spread of data and correlation between two variables.</p>
+        <ol>
+            <li><strong>Entering Frequency Tables:</strong> Enter your values in <code>List 1</code> and their frequencies in <code>List 2</code>. Press <span class="btn btn-silver">F2</span> (CALC) then <span class="btn btn-silver">F6</span> (SET). Change <code>1Var XFreq</code> to <code>List2</code>. Press <span class="btn">EXIT</span>, then <span class="btn btn-silver">F1</span> (1-VAR).</li>
+            <li><strong>Standard Deviation:</strong> In the 1-VAR results, look for <strong>&sigma;x</strong>. This represents the population standard deviation, showing how spread out your data is from the mean.</li>
+            <li><strong>Scatter Plots & Regression:</strong> Enter independent variables in <code>List 1</code> and dependent in <code>List 2</code>. Press <span class="btn btn-silver">F1</span> (GRPH), then <span class="btn btn-silver">F1</span> (GRAPH1) to see the scatter plot. Press <span class="btn btn-silver">F1</span> (CALC) then <span class="btn btn-silver">F2</span> (X) to generate the equation of the line of best fit (linear regression).</li>
+        </ol>
+    </section>
+
+</body>
+</html>

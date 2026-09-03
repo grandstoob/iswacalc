@@ -2,8 +2,8 @@ import type { Metadata } from "next"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "IB Calc Guide",
-  description: "Official IB & MYP Mathematics GDC Calculator Manual",
+  title: "Casio fx-CG50: IB MYP Guide",
+  description: "Official IB MYP Mathematics GDC Calculator Manual",
   icons: {
     icon: "/icon.svg",
     shortcut: "/icon.svg",

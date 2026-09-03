@@ -3,14 +3,15 @@ import React, { useState } from "react";
 import { KeyBadge } from "@/components/KeyBadge";
 import { AnimatePresence, motion } from "framer-motion";
 import { ZoomIn, Undo2 } from "lucide-react";
-
 import { GlowEffect } from "@/components/core/glow-effect";
 
 export interface FeatureTile {
   title: string;
+  subtitle?: string;
   description: React.ReactNode;
   imageSrc: string;
   alt: string;
+  interactiveStepBox?: React.ReactNode;
 }
 
 export default function FeatureSections() {
@@ -18,54 +19,138 @@ export default function FeatureSections() {
 
   const features: FeatureTile[] = [
     {
-      title: "1. Getting Around: The Essential Buttons",
+      title: "1. Advanced Navigation: Beyond the Basics",
+      subtitle: "Mastering physical shortcuts & setup options",
       description: (
-        <span>
-          Master physical controls: <KeyBadge variant="blue" description="Home menu screen">MENU</KeyBadge> home base, <KeyBadge variant="blue" description="Equals / Enter">EXE</KeyBadge> execute key, silver softkeys <KeyBadge variant="silver" description="Softkey F1">F1</KeyBadge> to <KeyBadge variant="silver" description="Softkey F6">F6</KeyBadge>, <KeyBadge variant="default" description="Universal Back button">EXIT</KeyBadge>, <KeyBadge variant="default" description="Power / Clear">AC/ON</KeyBadge>, and the <KeyBadge variant="default" description="Algebra variable key">X,θ,T</KeyBadge> variable key.
-        </span>
+        <div className="space-y-2">
+          <p>
+            You already know <KeyBadge variant="blue" description="Execute / Equals">EXE</KeyBadge> and <KeyBadge variant="blue" description="Main Menu button">MENU</KeyBadge>, but MYP upper years require deeper access:
+          </p>
+          <ul className="list-disc pl-4 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+            <li>
+              <KeyBadge variant="gold" description="Shift key for yellow print">SHIFT</KeyBadge> (Top left): Accesses the yellow functions printed above the keys.
+            </li>
+            <li>
+              <KeyBadge variant="default" description="Options menu button">OPTN</KeyBadge> (Options): The most underrated button. In almost any menu, pressing this brings up advanced calculus, probability, and matrix tools.
+            </li>
+            <li>
+              <KeyBadge variant="default" description="Variable key for algebra">X,θ,T</KeyBadge> Your standard variable key for graphing and algebra. <strong>Do not</strong> use the red ALPHA key for standard equations.
+            </li>
+            <li>
+              <strong>SETUP (<KeyBadge variant="gold" description="Shift key">SHIFT</KeyBadge> + <KeyBadge variant="blue" description="Menu key">MENU</KeyBadge>):</strong> Vital for trigonometry. Switch angle settings between Degrees and Radians.
+            </li>
+          </ul>
+        </div>
       ),
-      imageSrc: "/Getting around .png",
-      alt: "Essential Buttons",
+      imageSrc: "/images/WhatsApp Image 2026-09-03 at 7.06.21 PM.jpeg",
+      alt: "The Casio fx-CG50 Hardware Overview",
     },
     {
-      title: "2. Menu 1: Run-Matrix (Your Daily Math)",
+      title: "2. Menu 1: Run-Matrix (Trig & Exact Values)",
+      subtitle: "Exact surd outputs, fractions & angle setup",
       description: (
-        <span>
-          Standard mode for fractions with <KeyBadge variant="default" description="Fraction button">■/□</KeyBadge>, powers with <KeyBadge variant="default" description="Exponent key font-mono font-bold">^</KeyBadge> and <KeyBadge variant="default" description="Square key">x²</KeyBadge>, and entering negative numbers using <KeyBadge variant="default" description="Negative value sign key">(-)</KeyBadge> to avoid syntax errors.
-        </span>
+        <div className="space-y-2">
+          <p>
+            Standard calculations become more complex in Years 9 and 10, particularly when dealing with geometry and surds.
+          </p>
+          <ul className="list-disc pl-4 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+            <li>
+              <strong>Trigonometry Warning:</strong> Before calculating <code className="bg-slate-200 dark:bg-slate-800 px-1 py-0.5 rounded text-sky-400 font-mono">sin(45)</code>, press <KeyBadge variant="gold" description="Shift key">SHIFT</KeyBadge> then <KeyBadge variant="blue" description="Menu key">MENU</KeyBadge> to open SETUP. Scroll to <code className="bg-slate-200 dark:bg-slate-800 px-1 py-0.5 rounded text-amber-400 font-mono">Angle</code> and use <KeyBadge variant="silver" description="Softkey F1">F1</KeyBadge> for <code className="text-emerald-400 font-mono">Deg</code> (Degrees) or <KeyBadge variant="silver" description="Softkey F2">F2</KeyBadge> for <code className="text-emerald-400 font-mono">Rad</code> (Radians).
+            </li>
+            <li>
+              <strong>Exact Values (Surds):</strong> The calculator natively outputs exact values. If you type <code className="bg-slate-200 dark:bg-slate-800 px-1 py-0.5 rounded text-pink-400 font-mono">√8</code>, it outputs <code className="bg-slate-200 dark:bg-slate-800 px-1 py-0.5 rounded text-pink-400 font-mono">2√2</code>. To force it into a decimal, press the <KeyBadge variant="default" description="Surd to Decimal toggle">S⇔D</KeyBadge> button located just above division.
+            </li>
+            <li>
+              <strong>Fractions to Decimals:</strong> The <KeyBadge variant="default" description="Surd / Fraction to Decimal toggle">S⇔D</KeyBadge> button also instantly flips standard fractional answers into decimals.
+            </li>
+          </ul>
+        </div>
       ),
-      imageSrc: "/run matrix.png",
-      alt: "Run-Matrix Mode",
+      imageSrc: "/images/WhatsApp Image 2026-09-03 at 7.06.22 PM.jpeg",
+      alt: "Run-Matrix Menu Photo",
     },
     {
-      title: "3. Menu 5: Graphing Linear Relationships",
-      description: (
-        <span>
-          Graph equations like <code className="bg-slate-200 dark:bg-slate-700 px-1 py-0.5 rounded text-pink-500 font-mono">y = 2x - 3</code> with <KeyBadge variant="default" description="Variable X key">X,θ,T</KeyBadge>, press <KeyBadge variant="blue" description="Lock in rule">EXE</KeyBadge>, press <KeyBadge variant="silver" description="Draw graph">F6</KeyBadge> (DRAW), and use G-Solv (<KeyBadge variant="gold" description="Shift key">Shift</KeyBadge> + <KeyBadge variant="silver" description="G-Solv menu">F5</KeyBadge>) for <KeyBadge variant="silver" description="Y-intercept">F4</KeyBadge> (Y-ICEPT) and <KeyBadge variant="silver" description="X-intercept root">F1</KeyBadge> (ROOT).
-        </span>
+      title: "3. Menu 5: Graphing Quadratics & Intersections",
+      subtitle: "Analyzing parabolas, turning points & intersections",
+      interactiveStepBox: (
+        <div className="bg-slate-950 border border-slate-700/60 p-3 rounded-xl text-center my-3 shadow-inner">
+          <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">
+            ✨ Interactive Shortcut: Launching the Graph App
+          </p>
+          <div className="flex items-center justify-center gap-2">
+            <KeyBadge variant="blue" description="Press Menu">MENU</KeyBadge>
+            <span className="text-slate-500 font-bold">→</span>
+            <KeyBadge variant="default" description="Press 5 for Graph">5</KeyBadge>
+            <span className="text-slate-500 font-bold">→</span>
+            <KeyBadge variant="blue" description="Press EXE to Launch">EXE</KeyBadge>
+          </div>
+        </div>
       ),
-      imageSrc: "/graphic linear.png",
-      alt: "Graphing Linear Relationships",
+      description: (
+        <div className="space-y-2">
+          <p>
+            Graphing lines is easy, but you must now analyze parabolas and find where multiple functions intersect.
+          </p>
+          <ol className="list-decimal pl-4 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+            <li>
+              <strong>Graphing a Parabola:</strong> Enter <code className="bg-slate-200 dark:bg-slate-800 px-1 py-0.5 rounded text-pink-400 font-mono">y = x² - 4x - 5</code>. Use the <KeyBadge variant="default" description="Variable X key">X,θ,T</KeyBadge> key for <em>x</em> and the <KeyBadge variant="default" description="Square key">x²</KeyBadge> key for power. Press <KeyBadge variant="silver" description="Draw graph">F6</KeyBadge> (DRAW).
+            </li>
+            <li>
+              <strong>Finding Vertex (Turning Point):</strong> Press <KeyBadge variant="gold" description="Shift key">SHIFT</KeyBadge> then <KeyBadge variant="silver" description="G-Solv menu">F5</KeyBadge> (G-Solv). Press <KeyBadge variant="silver" description="Find Maximum">F2</KeyBadge> (MAX) or <KeyBadge variant="silver" description="Find Minimum">F3</KeyBadge> (MIN) to find turning point coordinates.
+            </li>
+            <li>
+              <strong>Finding Intersections:</strong> Enter second equation in <code className="bg-slate-200 dark:bg-slate-800 px-1 py-0.5 rounded text-sky-400 font-mono">Y2 = 2x + 1</code> and press DRAW. Press <KeyBadge variant="gold" description="Shift key">SHIFT</KeyBadge> → <KeyBadge variant="silver" description="G-Solv menu">F5</KeyBadge> (G-Solv) → <KeyBadge variant="silver" description="Intersection solver">F5</KeyBadge> (ISCT). Use the arrow pad to jump between points.
+            </li>
+          </ol>
+        </div>
+      ),
+      imageSrc: "/images/WhatsApp Image 2026-09-03 at 7.06.22 PM (1).jpeg",
+      alt: "Graphing Menu Photo",
     },
     {
-      title: "4. Menu 7: Table (Building Coordinates)",
+      title: "4. Menu A: Equation Solver (Algebra Cheat Code)",
+      subtitle: "Simultaneous linear equations & polynomial roots",
       description: (
-        <span>
-          Generate x/y coordinate tables before graphing by hand. Lock in with <KeyBadge variant="blue" description="Execute key">EXE</KeyBadge>, set range with <KeyBadge variant="silver" description="Set range">F5</KeyBadge> (SET), and press <KeyBadge variant="silver" description="Generate table">F6</KeyBadge> (TABLE).
-        </span>
+        <div className="space-y-2">
+          <p>
+            This menu is a lifesaver for checking your algebraic working in exams. From the Main Menu, highlight the Equation app (usually letter A) and press <KeyBadge variant="blue" description="Execute key">EXE</KeyBadge>.
+          </p>
+          <ol className="list-decimal pl-4 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+            <li>
+              <strong>Simultaneous Equations (<KeyBadge variant="silver" description="Simultaneous solver">F1</KeyBadge>):</strong> Select <code>Simultaneous</code> and choose <code>2</code> unknowns for format <code className="bg-slate-200 dark:bg-slate-800 px-1 py-0.5 rounded text-amber-400 font-mono">ax + by = c</code>. Enter coefficients and press <KeyBadge variant="silver" description="Solve equations">F1</KeyBadge> (SOLV).
+            </li>
+            <li>
+              <strong>Polynomial Roots (<KeyBadge variant="silver" description="Polynomial solver">F2</KeyBadge>):</strong> Select <code>Polynomial</code> and choose degree <code>2</code> (for quadratics). Enter a, b, and c values from <code className="bg-slate-200 dark:bg-slate-800 px-1 py-0.5 rounded text-emerald-400 font-mono">ax² + bx + c = 0</code>. Press <KeyBadge variant="silver" description="Solve roots">F1</KeyBadge> (SOLV) to find x-intercepts without quadratic formula.
+            </li>
+          </ol>
+        </div>
       ),
-      imageSrc: "/table.png",
-      alt: "Table Building Coordinates",
+      imageSrc: "/images/WhatsApp Image 2026-09-03 at 7.06.21 PM (1).jpeg",
+      alt: "Equation Solver Menu Photo",
     },
     {
-      title: "5. Menu 2: Statistics (Data Handling)",
+      title: "5. Menu 2: Statistics (Standard Deviation & Bivariate)",
+      subtitle: "Frequency tables, 1-VAR stats & scatter plots",
       description: (
-        <span>
-          Enter list data into List 1 with <KeyBadge variant="blue" description="Enter number into List">EXE</KeyBadge>, press <KeyBadge variant="silver" description="Calc menu">F2</KeyBadge> (CALC) and <KeyBadge variant="silver" description="1-Var stats">F1</KeyBadge> (1-VAR) to read Mean (<code className="bg-slate-200 dark:bg-slate-700 px-1 py-0.5 rounded text-sky-400 font-mono">x̄</code>) and Median (<code className="bg-slate-200 dark:bg-slate-700 px-1 py-0.5 rounded text-emerald-400 font-mono">Med</code>).
-        </span>
+        <div className="space-y-2">
+          <p>
+            Data analysis in the MYP requires understanding the spread of data and correlation between two variables.
+          </p>
+          <ol className="list-decimal pl-4 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+            <li>
+              <strong>Entering Frequency Tables:</strong> Enter values in <code className="bg-slate-200 dark:bg-slate-800 px-1 py-0.5 rounded text-sky-400 font-mono">List 1</code> and frequencies in <code className="bg-slate-200 dark:bg-slate-800 px-1 py-0.5 rounded text-sky-400 font-mono">List 2</code>. Press <KeyBadge variant="silver" description="Calc menu">F2</KeyBadge> (CALC) then <KeyBadge variant="silver" description="Set stats config">F6</KeyBadge> (SET). Change <code className="text-amber-400 font-mono">1Var XFreq</code> to <code className="text-emerald-400 font-mono">List2</code>. Press <KeyBadge variant="default" description="Exit to list screen">EXIT</KeyBadge>, then <KeyBadge variant="silver" description="1-Var calculation">F1</KeyBadge> (1-VAR).
+            </li>
+            <li>
+              <strong>Standard Deviation:</strong> In the 1-VAR results, look for <strong>σx</strong>. This represents the population standard deviation, showing how spread out your data is from the mean.
+            </li>
+            <li>
+              <strong>Scatter Plots & Regression:</strong> Enter independent variables in <code className="text-sky-400 font-mono">List 1</code> and dependent in <code className="text-sky-400 font-mono">List 2</code>. Press <KeyBadge variant="silver" description="Graph menu">F1</KeyBadge> (GRPH) → <KeyBadge variant="silver" description="Graph 1">F1</KeyBadge> (GRAPH1). Press <KeyBadge variant="silver" description="Calc line">F1</KeyBadge> (CALC) → <KeyBadge variant="silver" description="Linear X regression">F2</KeyBadge> (X) for linear regression.
+            </li>
+          </ol>
+        </div>
       ),
-      imageSrc: "/statistics.png",
-      alt: "Statistics Data Handling",
+      imageSrc: "/images/WhatsApp Image 2026-09-03 at 7.06.22 PM (3).jpeg",
+      alt: "Statistics Menu Photo",
     },
   ];
 
@@ -78,46 +163,45 @@ export default function FeatureSections() {
         }
       `}</style>
 
-      <div className="text-center max-w-2xl mx-auto mb-10">
-        <h1 className="text-3xl font-semibold text-neutral-900 dark:text-neutral-100">
-          Casio fx-CG50 Guide Features
+      {/* Header Banner */}
+      <div className="text-center max-w-3xl mx-auto mb-10 bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+        <span className="text-[10px] font-extrabold uppercase tracking-widest text-blue-400 bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20">
+          Casio fx-CG50 Manual
+        </span>
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-white mt-3">
+          Casio fx-CG50: IB MYP Guide
         </h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mt-2">
-          Click any feature segment to zoom into the middle of the screen.
+        <p className="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed max-w-2xl mx-auto">
+          In Years 9 and 10 of the IB MYP program, your mathematical toolkit expands significantly. You are now handling quadratics, trigonometry, simultaneous equations, and complex data sets. The Casio fx-CG50 is essential for verifying algebraic solutions and visualizing non-linear functions.
         </p>
       </div>
 
-      {/* 5 Tile Segments */}
+      {/* 5 Feature Tile Segments */}
       <div className="flex flex-wrap items-start justify-center gap-8 max-w-6xl mx-auto">
         {features.map((feature, idx) => (
           <div
             key={idx}
             onClick={() => setActiveIdx(idx)}
-            className="w-full sm:w-80 bg-white dark:bg-neutral-800/90 border border-neutral-200 dark:border-neutral-700/80 rounded-2xl p-4 shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition duration-300 flex flex-col justify-between cursor-pointer group"
+            className="w-full sm:w-80 bg-white dark:bg-neutral-800/90 border border-neutral-200 dark:border-neutral-700/80 rounded-2xl p-5 shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition duration-300 flex flex-col justify-between cursor-pointer group"
           >
-            <div className="overflow-hidden rounded-xl bg-slate-950 aspect-video flex items-center justify-center border border-neutral-200 dark:border-neutral-700 relative">
+            <div className="overflow-hidden rounded-xl bg-slate-950 aspect-[4/3] flex items-center justify-center border border-neutral-200 dark:border-neutral-700 relative">
               <img
-                className="w-full h-full object-cover object-top scale-125 rounded-lg transition-transform duration-300 group-hover:scale-135"
+                className="w-full h-full object-cover object-center scale-105 rounded-lg transition-transform duration-500 group-hover:scale-115"
                 src={feature.imageSrc}
                 alt={feature.alt}
-                onError={(e) => {
-                  const target = e.target as HTMLImageElement;
-                  if (feature.imageSrc.includes(" ")) {
-                    target.src = feature.imageSrc.replace(/ /g, "%20");
-                  }
-                }}
               />
               <div className="absolute top-2 right-2 p-1.5 rounded-lg bg-black/60 text-white backdrop-blur opacity-0 group-hover:opacity-100 transition-opacity">
                 <ZoomIn className="w-4 h-4" />
               </div>
             </div>
             <div className="mt-4 flex-1">
-              <h3 className="text-base font-semibold text-slate-800 dark:text-neutral-100 group-hover:text-blue-500 transition-colors">
+              <h3 className="text-base font-bold text-slate-800 dark:text-neutral-100 group-hover:text-blue-500 transition-colors">
                 {feature.title}
               </h3>
-              <p className="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+              {feature.interactiveStepBox}
+              <div className="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
                 {feature.description}
-              </p>
+              </div>
             </div>
           </div>
         ))}
@@ -133,7 +217,7 @@ export default function FeatureSections() {
             onClick={() => setActiveIdx(null)}
             className="fixed inset-0 z-[100] bg-white/80 dark:bg-white/85 backdrop-blur-xl flex items-center justify-center p-4 sm:p-6 cursor-pointer"
           >
-            {/* Liquid Glass Return Badge with GlowEffect Color Shift Aura */}
+            {/* Liquid Glass Return Badge with GlowEffect Aura */}
             <div className="fixed top-8 right-8 z-[110] pointer-events-none">
               <GlowEffect
                 colors={["#2563eb", "#3b82f6", "#1d4ed8", "#60a5fa"]}
@@ -154,28 +238,23 @@ export default function FeatureSections() {
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
               onClick={(e) => e.stopPropagation()}
-              className="max-w-xl w-full bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded-3xl p-6 sm:p-8 shadow-2xl relative text-slate-900 dark:text-slate-100 cursor-default"
+              className="max-w-2xl w-full max-h-[90vh] overflow-y-auto bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded-3xl p-6 sm:p-8 shadow-2xl relative text-slate-900 dark:text-slate-100 cursor-default"
             >
               {/* Zoomed Image Container */}
-              <div className="overflow-hidden rounded-2xl bg-slate-950 h-64 sm:h-72 w-full flex items-center justify-center border border-neutral-200 dark:border-neutral-700 relative mb-6">
+              <div className="overflow-hidden rounded-2xl bg-slate-950 h-72 sm:h-96 w-full flex items-center justify-center border border-neutral-200 dark:border-neutral-700 relative mb-6">
                 <img
-                  className="w-full h-full object-cover object-top scale-135 rounded-xl"
+                  className="w-full h-full object-contain p-2 rounded-xl"
                   src={features[activeIdx].imageSrc}
                   alt={features[activeIdx].alt}
-                  onError={(e) => {
-                    const target = e.target as HTMLImageElement;
-                    if (features[activeIdx].imageSrc.includes(" ")) {
-                      target.src = features[activeIdx].imageSrc.replace(/ /g, "%20");
-                    }
-                  }}
                 />
               </div>
 
               {/* Title & Description */}
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
+              <h2 className="text-xl font-extrabold text-slate-900 dark:text-white mb-2">
                 {features[activeIdx].title}
               </h2>
-              <div className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              {features[activeIdx].interactiveStepBox}
+              <div className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mt-4">
                 {features[activeIdx].description}
               </div>
             </motion.div>
