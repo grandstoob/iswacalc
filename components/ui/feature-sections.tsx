@@ -19,7 +19,7 @@ export default function FeatureSections() {
 
   const features: FeatureTile[] = [
     {
-      title: "1. Advanced Navigation: Beyond the Basics",
+      title: "1. Basic and Advanced Navigations",
       subtitle: "Mastering physical shortcuts & setup options",
       description: (
         <div className="space-y-2">
@@ -89,9 +89,9 @@ export default function FeatureSections() {
       description: (
         <div className="space-y-2">
           <p>
-            Graphing lines is easy, but you must now analyze parabolas and find where multiple functions intersect.
+            Graphing lines is easy, but you must now analyze parabolas, find where multiple functions intersect, and control your zoom window.
           </p>
-          <ol className="list-decimal pl-4 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+          <ol className="list-decimal pl-4 space-y-2 text-xs text-slate-600 dark:text-slate-300">
             <li>
               <strong>Graphing a Parabola:</strong> Enter <code className="bg-slate-200 dark:bg-slate-800 px-1 py-0.5 rounded text-pink-400 font-mono">y = x² - 4x - 5</code>. Use the <KeyBadge variant="default" description="Variable X key">X,θ,T</KeyBadge> key for <em>x</em> and the <KeyBadge variant="default" description="Square key">x²</KeyBadge> key for power. Press <KeyBadge variant="silver" description="Draw graph">F6</KeyBadge> (DRAW).
             </li>
@@ -100,6 +100,28 @@ export default function FeatureSections() {
             </li>
             <li>
               <strong>Finding Intersections:</strong> Enter second equation in <code className="bg-slate-200 dark:bg-slate-800 px-1 py-0.5 rounded text-sky-400 font-mono">Y2 = 2x + 1</code> and press DRAW. Press <KeyBadge variant="gold" description="Shift key">SHIFT</KeyBadge> → <KeyBadge variant="silver" description="G-Solv menu">F5</KeyBadge> (G-Solv) → <KeyBadge variant="silver" description="Intersection solver">F5</KeyBadge> (ISCT). Use the arrow pad to jump between points.
+            </li>
+            <li>
+              <strong>Zoom in &amp; out:</strong>
+              <ul className="list-disc pl-4 mt-1 space-y-1.5 text-slate-600 dark:text-slate-300">
+                <li>
+                  <strong>Quick zoom:</strong> Press <KeyBadge variant="default" description="Plus sign key to zoom in font-bold">+</KeyBadge> to zoom in or <KeyBadge variant="default" description="Minus sign key to zoom out font-bold">–</KeyBadge> to zoom out centered on the screen.
+                </li>
+                <li>
+                  <strong>Precision zoom:</strong> Press <KeyBadge variant="silver" description="Softkey F2 for Zoom">F2</KeyBadge> (Zoom):
+                  <ul className="list-circle pl-4 mt-1 space-y-1 text-slate-500 dark:text-slate-400">
+                    <li>
+                      Select <KeyBadge variant="silver" description="Softkey F1 for Box zoom">F1</KeyBadge> (Box) to drag a custom zoom window around a specific area.
+                    </li>
+                    <li>
+                      Select <KeyBadge variant="silver" description="Softkey F2 for Zoom In">F2</KeyBadge> (In) or <KeyBadge variant="silver" description="Softkey F3 for Zoom Out">F3</KeyBadge> (Out), move the pointer with the arrow keys to your target point, and press <KeyBadge variant="blue" description="Execute / Equals">EXE</KeyBadge>.
+                    </li>
+                    <li>
+                      Select <KeyBadge variant="silver" description="Softkey F5 for Auto zoom">F5</KeyBadge> (Auto) to automatically scale the axes to fit the function.
+                    </li>
+                  </ul>
+                </li>
+              </ul>
             </li>
           </ol>
         </div>

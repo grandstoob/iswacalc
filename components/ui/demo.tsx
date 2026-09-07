@@ -69,7 +69,9 @@ export function SidebarDemo() {
       setPasscodeInput("");
     } else {
       setActiveTab(label);
-      if (label === "Year 8 GDC Manual") setShowTutorial(false);
+      if (label === "IB MYP GDC Manual" || label === "Year 8 GDC Manual") {
+        setShowTutorial(false);
+      }
     }
   };
 
@@ -126,7 +128,7 @@ export function SidebarDemo() {
             <div className="my-auto flex flex-col gap-2">
               {links.map((link, idx) => {
                 const isActive = activeTab === link.label;
-                const isYear8 = link.label === "Year 8 GDC Manual";
+                const isYear8 = link.label === "IB MYP GDC Manual" || link.label === "Year 8 GDC Manual";
                 const isWIP = link.label === "DP GDC Manual" || link.label === "Select your calculator";
                 const isLocked = isWIP && !unlockedTabs.includes(link.label);
                 const isYear8Blinking = isYear8 && activeTab === "Dashboard";
@@ -136,13 +138,13 @@ export function SidebarDemo() {
                   icon: isYear8 ? (
                     <span
                       className={cn(
-                        "h-5 w-5 rounded flex items-center justify-center font-mono font-extrabold text-[10px] flex-shrink-0 transition-all duration-300 relative",
+                        "h-5 w-5 rounded flex items-center justify-center font-mono font-extrabold text-[9px] flex-shrink-0 transition-all duration-300 relative",
                         isYear8Blinking
                           ? "bg-blue-600 text-white animate-pulse ring-1 ring-inset ring-blue-300 shadow-md"
                           : "bg-neutral-200 dark:bg-neutral-700 text-neutral-800 dark:text-neutral-200"
                       )}
                     >
-                      Y8
+                      MYP
                     </span>
                   ) : link.icon,
                 };
@@ -170,14 +172,14 @@ export function SidebarDemo() {
                       </div>
                     )}
 
-                    {/* Tutorial pointer indicating Year 8 GDC Manual */}
-                    {showTutorial && isYear8 && open && (
+                    {/* Tutorial pointer right next to IB MYP GDC Manual in sidebar */}
+                    {showTutorial && activeTab === "Dashboard" && isYear8 && (
                       <motion.div
                         initial={{ opacity: 0, x: -10 }}
                         animate={{ opacity: 1, x: 0 }}
                         className="absolute left-full ml-3 z-50 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 text-white font-bold text-xs shadow-xl border border-blue-400 whitespace-nowrap animate-pulse pointer-events-none"
                       >
-                        <span>👈 Start Here!</span>
+                        <span>👈 Start Here</span>
                       </motion.div>
                     )}
                   </div>
@@ -185,19 +187,27 @@ export function SidebarDemo() {
               })}
             </div>
           </div>
-          <div className="pointer-events-none cursor-default py-2">
-            <Image
-              src="/avatar.png"
-              className="h-8 w-8 flex-shrink-0 object-contain mix-blend-multiply dark:mix-blend-screen bg-transparent"
-              width={50}
-              height={50}
-              alt="Avatar"
-              onError={(e) => {
-                // Fallback to Unsplash profile if /avatar.png doesn't exist yet
-                (e.target as HTMLImageElement).src =
-                  "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80";
-              }}
-            />
+          <div className="py-2">
+            <a
+              href="https://www.iswa.wa.edu.au/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="International School of Western Australia"
+              className="inline-block cursor-pointer"
+            >
+              <Image
+                src="/avatar.png"
+                className="h-8 w-8 flex-shrink-0 object-contain mix-blend-multiply dark:mix-blend-screen bg-transparent"
+                width={50}
+                height={50}
+                alt="ISWA Logo"
+                onError={(e) => {
+                  // Fallback to Unsplash profile if /avatar.png doesn't exist yet
+                  (e.target as HTMLImageElement).src =
+                    "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80";
+                }}
+              />
+            </a>
           </div>
         </SidebarBody>
       </Sidebar>
@@ -377,8 +387,8 @@ const Dashboard = ({
             </div>
 
             {/* Instruction Text */}
-            <p className="text-slate-300 dark:text-slate-300 text-sm sm:text-base max-w-md mt-2 leading-relaxed">
-              Click on <strong className="text-blue-400 font-bold">&quot;IB MYP GDC Manual&quot;</strong> in the sidebar on your left to explore calculator guides and interactive key diagrams.
+            <p className="text-slate-400 dark:text-slate-400 text-sm sm:text-base max-w-md mt-4 leading-relaxed">
+              Click on <strong className="text-blue-500 font-bold">&quot;IB MYP GDC Manual&quot;</strong> in the sidebar on your left to explore calculator guides and interactive key diagrams.
             </p>
           </div>
         ) : activeTab === "Select your calculator" ? (
