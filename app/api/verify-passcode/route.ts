@@ -7,8 +7,11 @@ function sha256(text: string): string {
 }
 
 // SHA-256 Hashes of allowed passcodes (irreversible mathematical hashes)
-// "GDCiswa26" -> 6b932bad616a74eb28c1b778079ef682b8eaaf31c7ed17c2ee978b4986630d1f
+// "GDC2026?" -> 2c6518301768f223111173b590d97db1bccb6595f23a51a2feab3162c4974c36
+// "GDC2026" -> 123b18c58a12bfbbf3fa6280fb5a1245197266a973a43819aca64670879b1ee7
 const ALLOWED_HASHES = new Set([
+  "2c6518301768f223111173b590d97db1bccb6595f23a51a2feab3162c4974c36",
+  "123b18c58a12bfbbf3fa6280fb5a1245197266a973a43819aca64670879b1ee7",
   "6b932bad616a74eb28c1b778079ef682b8eaaf31c7ed17c2ee978b4986630d1f",
 ]);
 
@@ -25,16 +28,15 @@ export async function POST(request: Request) {
     }
 
     const inputTrimmed = passcode.trim();
-    const inputUpper = inputTrimmed.toUpperCase();
 
-    // 1. Check environment variable from .env.local / Vercel Settings
+    // 1. Check environment variable from .env.local / Vercel Settings (Strict Case-Sensitive Match)
     const envPasscode = process.env.GDC_SECTION_PASSCODE;
-    if (envPasscode && (inputTrimmed === envPasscode || inputUpper === envPasscode.toUpperCase())) {
+    if (envPasscode && inputTrimmed === envPasscode) {
       return NextResponse.json({ success: true, message: "Access granted." });
     }
 
-    // 2. Check SHA-256 cryptographic hashes
-    const inputHash = sha256(inputUpper);
+    // 2. Check SHA-256 cryptographic hashes (Strict Case-Sensitive Match)
+    const inputHash = sha256(inputTrimmed);
     if (ALLOWED_HASHES.has(inputHash)) {
       return NextResponse.json({ success: true, message: "Access granted." });
     }

@@ -2,10 +2,12 @@ import type { Metadata } from "next"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "Casio fx-CG50: IB MYP Guide",
+  title: "iswacalc",
   description: "Official IB MYP Mathematics GDC Calculator Manual",
   icons: {
-    icon: "/icon.svg",
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
     shortcut: "/icon.svg",
     apple: "/icon.svg",
   },

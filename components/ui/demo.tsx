@@ -381,9 +381,20 @@ const Dashboard = ({
           <FeatureSections />
         ) : activeTab === "Dashboard" ? (
           <div className="flex flex-col items-center justify-center p-6 md:p-10 max-w-2xl mx-auto my-auto text-center">
-            {/* Animated WebGL Orb in Site Border Blue */}
-            <div className="w-64 h-64 sm:w-80 sm:h-80 relative mb-2 flex items-center justify-center">
-              <VoicePoweredOrb hue={0} className="w-full h-full" />
+            {/* Animated WebGL Orb in Site Border Blue (Protected: Non-downloadable & Non-copyable) */}
+            <div
+              onContextMenu={(e) => e.preventDefault()}
+              onDragStart={(e) => e.preventDefault()}
+              className="w-64 h-64 sm:w-80 sm:h-80 relative mb-2 flex items-center justify-center select-none pointer-events-none unselectable"
+              style={{ WebkitUserSelect: "none", userSelect: "none" }}
+            >
+              <VoicePoweredOrb hue={0} className="w-full h-full pointer-events-none select-none" />
+              {/* Invisible protection shield */}
+              <div
+                onContextMenu={(e) => e.preventDefault()}
+                onDragStart={(e) => e.preventDefault()}
+                className="absolute inset-0 z-20 pointer-events-auto select-none"
+              />
             </div>
 
             {/* Instruction Text */}

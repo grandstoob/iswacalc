@@ -312,5 +312,16 @@ export const VoicePoweredOrb: FC<VoicePoweredOrbProps> = ({
     }
   }, [hue, vert, frag]);
 
-  return <div ref={ctnDom} className={cn("w-full h-full relative", className)} />;
+  return (
+    <div
+      ref={ctnDom}
+      onContextMenu={(e) => e.preventDefault()}
+      onDragStart={(e) => e.preventDefault()}
+      style={{ WebkitUserSelect: "none", userSelect: "none" }}
+      className={cn(
+        "w-full h-full relative select-none pointer-events-none unselectable",
+        className
+      )}
+    />
+  );
 };
